@@ -1,0 +1,13 @@
+services:
+  netmiko-mcp:
+    build: .
+    ports:
+      - "8339:8339"
+    environment:
+      - NETMIKO_USERNAME=${NETMIKO_USERNAME}
+      - NETMIKO_PASSWORD=${NETMIKO_PASSWORD}
+      - NETMIKO_SECRET=${NETMIKO_SECRET}
+    volumes:
+      # Mount custom device inventory (optional)
+      - ./config/devices.yaml:/app/config/devices.yaml:ro
+    restart: unless-stopped

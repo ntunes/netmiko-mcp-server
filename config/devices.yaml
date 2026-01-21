@@ -1,0 +1,85 @@
+# Netmiko MCP Server Device Inventory
+# Environment variables: ${VAR_NAME} syntax supported for credentials
+
+defaults:
+  timeout: 30
+  fast_cli: true
+
+credentials:
+  production:
+    username: "${NETMIKO_USERNAME}"
+    password: "${NETMIKO_PASSWORD}"
+    secret: "${NETMIKO_SECRET}"
+  lab:
+    username: "${NETMIKO_LAB_USERNAME:-admin}"
+    password: "${NETMIKO_LAB_PASSWORD:-admin}"
+
+groups:
+  core_routers:
+    - core-rtr-01
+    - core-rtr-02
+  distribution_switches:
+    - dist-sw-01
+    - dist-sw-02
+  all_cisco:
+    - core-rtr-01
+    - core-rtr-02
+    - dist-sw-01
+    - dist-sw-02
+
+devices:
+  # Core Routers
+  core-rtr-01:
+    host: "192.168.1.1"
+    device_type: "cisco_ios"
+    credential_profile: "production"
+    tags:
+      - core
+      - production
+      - router
+
+  core-rtr-02:
+    host: "192.168.1.2"
+    device_type: "cisco_ios"
+    credential_profile: "production"
+    tags:
+      - core
+      - production
+      - router
+
+  # Distribution Switches
+  dist-sw-01:
+    host: "192.168.2.1"
+    device_type: "cisco_ios"
+    credential_profile: "production"
+    tags:
+      - distribution
+      - production
+      - switch
+
+  dist-sw-02:
+    host: "192.168.2.2"
+    device_type: "cisco_ios"
+    credential_profile: "production"
+    tags:
+      - distribution
+      - production
+      - switch
+
+  # Lab Device (example with different settings)
+  lab-router:
+    host: "10.0.0.1"
+    device_type: "cisco_ios"
+    credential_profile: "lab"
+    port: 22
+    timeout: 60
+    tags:
+      - lab
+      - router
+
+pool_settings:
+  max_connections_per_device: 3
+  connection_timeout: 300
+  health_check_interval: 60
+  max_retries: 3
+  retry_delay: 1.0
