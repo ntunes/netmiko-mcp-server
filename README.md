@@ -17,7 +17,7 @@ An MCP (Model Context Protocol) server for managing network devices via SSH usin
 ### From Source
 
 ```bash
-git clone https://github.com/yourusername/netmiko-mcp-server.git
+git clone https://github.com/ntunes/netmiko-mcp-server.git
 cd netmiko-mcp-server
 pip install -e .
 ```
