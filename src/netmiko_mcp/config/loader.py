@@ -14,15 +14,20 @@ ENV_VAR_PATTERN = re.compile(r"\$\{([^}]+)\}")
 def substitute_env_vars(value: str) -> str:
     """Substitute environment variables in a string.
 
-    Supports ${VAR_NAME} syntax. Raises ValueError if variable is not set.
+    Supports ${VAR_NAME} and ${VAR_NAME:-default} syntax.
+    Raises ValueError if variable is not set and no default provided.
     """
 
     def replacer(match: re.Match[str]) -> str:
-        var_name = match.group(1)
-        env_value = os.environ.get(var_name)
-        if env_value is None:
-            raise ValueError(f"Environment variable '{var_name}' is not set")
-        return env_value
+        expr = match.group(1)
+        if ":-" in expr:
+            var_name, default = expr.split(":-", 1)
+            return os.environ.get(var_name, default)
+        else:
+            env_value = os.environ.get(expr)
+            if env_value is None:
+                raise ValueError(f"Environment variable '{expr}' is not set")
+            return env_value
 
     return ENV_VAR_PATTERN.sub(replacer, value)
 

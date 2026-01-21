@@ -57,22 +57,6 @@ def initialize_server(config_path: str | Path | None = None) -> None:
     )
 
 
-@mcp.on_event("startup")
-async def on_startup() -> None:
-    """Handle server startup."""
-    if _pool_manager:
-        _pool_manager.start_health_checks()
-        logger.info("Started connection pool health checks")
-
-
-@mcp.on_event("shutdown")
-async def on_shutdown() -> None:
-    """Handle server shutdown."""
-    if _pool_manager:
-        await _pool_manager.close_all()
-        logger.info("Closed all connections")
-
-
 def get_server() -> FastMCP:
     """Get the MCP server instance."""
     return mcp
