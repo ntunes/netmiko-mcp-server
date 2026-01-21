@@ -1,0 +1,20 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+# Install system dependencies for SSH connections
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    openssh-client \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy all project files including tests
+COPY pyproject.toml README.md ./
+COPY src/ src/
+COPY config/ config/
+COPY tests/ tests/
+
+# Install the package with dev dependencies
+RUN pip install --no-cache-dir ".[dev]"
+
+# Default command runs tests
+CMD ["pytest", "-v"]
